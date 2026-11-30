@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · HelioField</title>
+<script>
+  // GitHub Pages serves this page for any missing address under /heliofield/.
+  // A link pasted with punctuation after it ("…/guide.html)") or typed in
+  // capitals reaches it too: go to the address that was meant.
+  (function () {
+    var p = decodeURIComponent(location.pathname);
+    var c = p.replace(/[)\]}>'"`.,:;!?\s]+$/, "");
+    if (c && c !== p && !/\/$/.test(c) && !/\.\w+$/.test(c)) c += "/";
+    if (c !== c.toLowerCase()) c = c.toLowerCase();
+    if (c && c !== p) location.replace(c + location.search + location.hash);
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8X5BSNF3VV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8X5BSNF3VV');
+</script>
+<meta name="description" content="That page does not exist on HelioField.">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/heliofield/favicon.ico" sizes="any">
+<link rel="icon" href="/heliofield/assets/favicon.svg" type="image/svg+xml">
+<script>
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem("hf.theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="/heliofield/css/guide.css">
+<style>
+  .nf { max-width: 640px; }
+  .nf ul { line-height: 1.9; padding-left: 1.2em; }
+  .nf li a { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <h1>This page doesn&rsquo;t exist</h1>
+  <p>The address you followed has moved, or was never here. HelioField by <a href="https://sr-dash.github.io/">Soumyaranjan Dash</a>.</p>
+</header>
+
+<main class="nf">
+  <ul>
+    <li><a href="/heliofield/">3D viewer</a>: the Sun&rsquo;s coronal magnetic field for any date since 2010</li>
+    <li><a href="/heliofield/connect.html">Connectivity</a>: where the spacecraft connect to the Sun</li>
+    <li><a href="/heliofield/spaceweather.html">Space weather</a>: the daily solar-wind outlook</li>
+    <li><a href="/heliofield/observations.html">Observations</a>: the day&rsquo;s images with the model field</li>
+    <li><a href="/heliofield/series.html">Solar-cycle series</a>: open flux and polar field since 2010</li>
+    <li><a href="/heliofield/guide.html">Guide</a>: using the viewer, methods and data</li>
+    <li><a href="/heliofleet/">HelioFleet</a>: spacecraft positions around the Sun and Earth</li>
+  </ul>
+</main>
+
+<footer class="end">HelioField · <a href="https://github.com/sr-dash/heliofield">Source</a> ·
+  <a href="https://github.com/sr-dash/heliofield/issues/new/choose">Report a problem</a> ·
+  Made by <a href="https://sr-dash.github.io/">Soumyaranjan Dash</a></footer>
+
+</div>
+</body>
+</html>
