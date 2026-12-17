@@ -406,6 +406,7 @@ const redraw = () => { syncUrl(); render(); };
 // day drawn as on this page, full size, with or without the field lines.
 // The page is driven by a headless browser; nothing here runs otherwise.
 if (params.get("frames") === "1") window.hfFrame = async (date, o = {}) => {
+  await ready; // the index says which days the archive site serves
   S.date = date; S.model = o.model || "hmi"; S.grid = !!o.grid;
   if (o.alpha != null) S.alpha = o.alpha;
   if (o.width != null) S.width = o.width;
@@ -455,7 +456,7 @@ const themeLabel = () => { const l = root.dataset.theme === "dark" ? "Switch to 
 themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("hf.theme", root.dataset.theme); } catch (e) {} themeLabel(); };
 themeLabel();
 
-(async () => {
+const ready = (async () => {
   try {
     const [img, prod] = await Promise.all([json(IMG + "index.json"), json("data/index.json")]);
     dates = img.dates; daily = new Set(prod.dates);
