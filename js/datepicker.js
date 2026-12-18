@@ -13,7 +13,10 @@
 // - Month and year menus for long jumps (HelioField reaches back to 2010).
 // - marked: days with data (images, a daily product) get a dot, and screen
 //   readers hear "data available".
-// - On a phone the calendar opens as a sheet along the bottom of the screen.
+// - On a phone the calendar opens as a sheet along the bottom of the screen,
+//   and the field is read-only there: a focused date field would otherwise
+//   open the phone's own picker on top of this one (also after a pick, when
+//   focus returns to the field).
 // - Month and day names in the page's language (HelioFleet: English, Hindi,
 //   Spanish).
 
@@ -40,7 +43,8 @@ const CSS = `
 .dp-btn svg { width: 19px; height: 19px; }
 .dp { --dp-a: var(--accent, #9cc0ff); --dp-bg: var(--card, var(--surface, var(--panel, #141a26))); --dp-ink: var(--text, var(--ink, #e8eaf0));
   --dp-mut: var(--muted, #a3abbb); --dp-line: var(--line, rgba(127,127,127,.35));
-  position: fixed; z-index: 100000; width: 352px; padding: 14px; border-radius: 14px; background: var(--dp-bg); color: var(--dp-ink);
+  position: fixed; z-index: 100000; width: 352px; padding: 14px; border-radius: 14px; color: var(--dp-ink);
+  background: linear-gradient(var(--dp-bg), var(--dp-bg)) var(--bg, #141a26);   /* opaque even when the page's surfaces are translucent */
   border: 1px solid var(--dp-line); box-shadow: 0 16px 48px rgba(0,0,0,.45); font: 16px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .dp[hidden] { display: none; }
 .dp-head { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; }
@@ -81,6 +85,7 @@ export function enhance(input, opts = {}) {
   if (!input || input.dataset.dp) return;
   if (!styled) { const s = document.createElement("style"); s.textContent = CSS; document.head.append(s); styled = true; }
   input.dataset.dp = "1";
+  if (matchMedia("(pointer: coarse)").matches) input.readOnly = true;
   const wrap = document.createElement("span"); wrap.className = "dp-wrap";
   input.replaceWith(wrap); wrap.append(input);
   const btn = document.createElement("button");
